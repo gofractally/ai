@@ -1,0 +1,16 @@
+[package]
+name = "ai-client-plugin"
+description = "Authorize and route model calls for installed apps in Home"
+version = "0.29.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+psio = "*"
+psibase_client_plugin = "*"
+serde_json = "*"
+ai-client-api = { path = "api", version = "0.29.0" }

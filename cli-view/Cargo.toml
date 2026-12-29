@@ -1,0 +1,17 @@
+[package]
+name = "ai-cli-view"
+description = "View local AI settings in the terminal"
+version = "0.29.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+psio = "*"
+psibase_client_plugin = "*"
+ai-client-api = { path = "../client-plugin/api", version = "0.29.0" }
+ratatui = "*"
+serde_json = "*"
