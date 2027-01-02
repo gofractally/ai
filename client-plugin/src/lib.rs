@@ -585,9 +585,23 @@ fn board<T>(f: impl FnOnce(&mut Board, u64) -> Result<T>) -> Result<T> {
     })
 }
 
+// The host's call for a credential kept in the Vault. The base's plugin
+// library does not declare it, so this plugin declares what it asks. A host
+// without the call answers "no such method".
+mod asked {
+    psibase_client_plugin::interface! {
+        pub trait Api = "host" {
+            fn http_credential(request: String) -> String;
+        }
+    }
+}
+pub(crate) fn http_credential(request: String) -> pcp::Call<String> {
+    asked::api::Proxy(pcp::Remote::new(envelope::HOST).timeout(0)).http_credential(request)
+}
+
 async fn credential(provider: &str, mut request: Value) -> Result<Value> {
     request["name"] = json!(slot(provider)?);
-    let reply = host::http_credential(request.to_string()).await?;
+    let reply = http_credential(request.to_string()).await?;
     serde_json::from_str(&reply).map_err(|_| denied("Invalid Supervisor response."))
 }
 async fn abort(provider: &str, id: &str) {

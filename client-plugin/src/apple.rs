@@ -37,7 +37,7 @@ pub(super) async fn connection() -> Result<Station> {
 
 async fn native(request: Value) -> Result<Value> {
     let data = json!({"action":"onDevice","request":request}).to_string();
-    let raw = host::http_credential(data)
+    let raw = crate::http_credential(data)
         .await
         .map_err(|_| denied(UNAVAILABLE))?;
     parse(&raw).map_err(|_| denied(UNAVAILABLE))
